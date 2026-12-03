@@ -87,6 +87,20 @@ async function viewLogin() {
   );
 }
 
+// インターネット公開版だけで使う: 端末ごとに最初の1回、家族の合言葉を入れる
+function viewPasscode() {
+  show(
+    h('h1', {}, '家族の合言葉'),
+    h('form', { class: 'card', onsubmit: submit(async (fd) => {
+      await api('POST', '/api/family', { code: fd.get('code') });
+      await boot();
+    }) },
+      ...field('合言葉', 'code', { type: 'password', required: true, autocomplete: 'off' }),
+      h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'primary big' }, '決定')),
+    ),
+  );
+}
+
 function viewSetup() {
   show(
     h('h1', {}, 'はじめの設定'),
@@ -281,6 +295,7 @@ async function boot() {
   const s = await api('GET', '/api/state');
   me = s.me;
   renderNav();
+  if (s.needsPasscode) return viewPasscode();
   if (s.needsSetup) return viewSetup();
   if (!me) return viewLogin();
   await route();

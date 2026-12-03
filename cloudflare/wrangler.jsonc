@@ -1,0 +1,23 @@
+{
+  "name": "okozukai",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "preview_urls": false,
+  // 画面のファイルは家庭内版と共用。必ず Worker を通して返す
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "okozukai",
+      "database_id": "61dd2792-056a-4f2c-9f60-3469e2a016d8",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

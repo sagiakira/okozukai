@@ -1,0 +1,12 @@
+{
+  "name": "okozukai-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply okozukai --local && wrangler dev",
+    "test": "node --test tests/app.test.js",
+    "export-local": "node scripts/export-local.js",
+    "deploy": "wrangler d1 migrations apply okozukai --remote && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.162.0" }
+}
